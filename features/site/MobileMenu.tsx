@@ -15,12 +15,12 @@ export default function MobileMenu({ links }: { links: string[][] }) {
 
   return (
     <div className="lg:hidden">
-      <button className="grid size-10 cursor-pointer place-items-center rounded-xl border border-slate-200 text-lg" aria-label="Menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+      <button className="grid size-10 cursor-pointer place-items-center rounded-xl border border-line text-lg text-navy" aria-label="Menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
         {open ? "✕" : "☰"}
       </button>
       <nav id="mobile-menu" className={`menu ${open ? "open" : ""}`}>
         {links.map(([label, href]) => (
-          <Link key={href} href={href} className="rounded-lg px-4 py-2.5 hover:bg-violet-50" onClick={() => setOpen(false)}>{label}</Link>
+          <Link key={href} href={href} className="rounded-lg px-4 py-2.5 text-navy hover:bg-soft" onClick={() => setOpen(false)}>{label}</Link>
         ))}
       </nav>
     </div>

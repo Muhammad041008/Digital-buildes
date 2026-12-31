@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import type { ReactNode } from "react";
-import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/inter";
 import "./globals.css";
 

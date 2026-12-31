@@ -1,19 +1,36 @@
 import Link from "next/link";
-import { contact } from "./config";
+import { company, contact } from "./config";
 import Logo from "./Logo";
+
+const link = "transition-colors hover:text-white";
+const heading = "mb-3 font-semibold text-white";
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 py-12 text-slate-300">
-      <div className="wrap flex flex-wrap items-start justify-between gap-8">
-        <div><Logo light /><p className="mt-3 text-sm">Build Better. Grow Bigger.</p></div>
-        <div className="flex flex-col gap-2 text-sm">
-          <Link href="/quote">Get a Free Quote</Link>
-          {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
-          {contact.booking && <a href={contact.booking} target="_blank" rel="noreferrer">Book a call</a>}
-          <Link href="/privacy">Privacy</Link>
+    <footer className="bg-navy pt-14 pb-24 text-sm text-[#c7d5e8]">
+      <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <Logo light />
+          <p className="mt-3">Build Better. Grow Bigger.</p>
         </div>
-        <p className="w-full border-t border-white/10 pt-5 text-xs">© {new Date().getFullYear()} Digital Buildes</p>
+        <div>
+          <p className={heading}>Founder &amp; Owner</p>
+          <p>{company.founder}</p>
+          <a className={`${link} mt-2 inline-block underline`} href={company.linkedin} target="_blank" rel="noreferrer">LinkedIn profile</a>
+        </div>
+        <div className="flex flex-col items-start gap-2">
+          <p className="font-semibold text-white">Office &amp; contact</p>
+          <p>{company.office}</p>
+          <a className={link} href={`tel:${company.phone.replace(/\s/g, "")}`}>{company.phone}</a>
+          {contact.email && <a className={link} href={`mailto:${contact.email}`}>{contact.email}</a>}
+        </div>
+        <div className="flex flex-col items-start gap-2">
+          <p className="font-semibold text-white">Company</p>
+          <Link className={link} href="/quote">Get a Free Quote</Link>
+          {contact.booking && <a className={link} href={contact.booking} target="_blank" rel="noreferrer">Book a call</a>}
+          <Link className={link} href="/privacy">Privacy</Link>
+        </div>
+        <p className="border-t border-white/15 pt-5 text-xs sm:col-span-2 lg:col-span-4">© {new Date().getFullYear()} Digital Buildes</p>
       </div>
     </footer>
   );

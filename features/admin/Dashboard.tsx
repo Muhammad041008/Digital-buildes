@@ -74,9 +74,9 @@ export default function Dashboard({ initial }: { initial: Lead[] }) {
           </thead>
           <tbody>
             {shown.map((l) => (
-              <tr key={l.id} className={`border-t border-slate-200 ${l.id === openId ? "bg-violet-50" : ""}`}>
+              <tr key={l.id} className={`border-t border-slate-200 ${l.id === openId ? "bg-soft" : ""}`}>
                 <td className="p-3">
-                  <button className="font-semibold text-violet-700 underline" onClick={() => { setOpenId(l.id); setMessage(""); }}>{l.name}</button>
+                  <button className="font-semibold text-brand-dark underline" onClick={() => { setOpenId(l.id); setMessage(""); }}>{l.name}</button>
                   <div className="muted text-xs">{l.id} · {l.createdAt.slice(0, 10)}</div>
                 </td>
                 <td className="p-3">{l.business}</td>

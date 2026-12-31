@@ -7,7 +7,7 @@ const links = [["Services", "/#services"], ["Work", "/#work"], ["About", "/#abou
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
       <div className="wrap flex h-18 items-center justify-between gap-4 py-3">
         <Link href="/" aria-label="Digital Buildes home"><Logo /></Link>
         <NavPills links={links} />

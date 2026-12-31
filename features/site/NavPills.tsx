@@ -32,7 +32,7 @@ export default function NavPills({ links }: { links: string[][] }) {
   }, [target]);
 
   return (
-    <nav ref={nav} className="relative hidden text-sm font-medium lg:flex" onMouseLeave={() => setHover("")}>
+    <nav ref={nav} className="relative hidden text-sm font-medium text-navy lg:flex" onMouseLeave={() => setHover("")}>
       <span aria-hidden="true" className="pill" style={{ translate: `${pill.left}px 0`, width: pill.width, opacity: target ? 1 : 0 }} />
       {links.map(([label, href]) => (
         <Link key={href} href={href} data-href={href} className="relative px-3.5 py-1.5" onMouseEnter={() => setHover(href)} onFocus={() => setHover(href)} onBlur={() => setHover("")}>

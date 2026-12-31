@@ -77,3 +77,11 @@ test("WhatsApp button, mobile menu and number toggle work", async ({ page }) => 
   await page.getByRole("switch").uncheck();
   await expect(page.getByLabel("WhatsApp number", { exact: true })).toBeVisible();
 });
+
+test("footer shows founder, office and LinkedIn", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toContainText("Muhammad Imran");
+  await expect(footer).toContainText("Gurugram");
+  await expect(footer.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute("href", /muhammad-imran-681b06321/);
+});

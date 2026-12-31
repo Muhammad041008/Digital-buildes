@@ -7,13 +7,13 @@ import { pointerMotion } from "./allowed";
 export default function Tilt() {
   useEffect(() => {
     if (!pointerMotion()) return;
-    const clamp = (v: number) => Math.max(-7, Math.min(7, v));
+    const clamp = (v: number) => Math.max(-2, Math.min(2, v));
     const cleanups = [...document.querySelectorAll<HTMLElement>("[data-tilt]")].map((card) => {
       let timer: ReturnType<typeof setTimeout>;
       const reset = () => { card.style.transform = ""; };
       const move = (e: PointerEvent) => {
         clearTimeout(timer);
-        card.style.transform = `perspective(700px) rotateY(${clamp(e.movementX * 0.6)}deg) rotateX(${clamp(-e.movementY * 0.6)}deg)`;
+        card.style.transform = `perspective(700px) rotateY(${clamp(e.movementX * 0.2)}deg) rotateX(${clamp(-e.movementY * 0.2)}deg)`;
         timer = setTimeout(reset, 120);
       };
       card.addEventListener("pointermove", move);

@@ -104,7 +104,7 @@ export default function QuoteForm({ initial }: { initial?: string }) {
       }}
     >
       <p className="muted text-sm">Step {step + 1} of 6</p>
-      <div className="mt-2 h-2 rounded-full bg-violet-100"><div className="h-2 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 transition-all" style={{ width: `${((step + 1) / 6) * 100}%` }} /></div>
+      <div className="mt-2 h-2 rounded-full bg-soft"><div className="h-2 rounded-full bg-brand transition-all" style={{ width: `${((step + 1) / 6) * 100}%` }} /></div>
       <h2 ref={heading} tabIndex={-1} className="mt-6 mb-5 text-2xl font-bold outline-none">{STEPS[step]}</h2>
 
       {/* Bots ke liye jaal. Checkbox hai, kyunki browser autofill text field bhar sakta hai. */}
@@ -137,7 +137,7 @@ export default function QuoteForm({ initial }: { initial?: string }) {
             <legend className="mb-3 font-semibold">What do you need? Choose all that apply.</legend>
             <div className="flex flex-wrap gap-2">
               {SERVICES.map((s) => (
-                <label key={s} className="cursor-pointer rounded-full border border-slate-300 px-4 py-2 text-sm has-checked:border-violet-600 has-checked:bg-violet-600 has-checked:text-white has-focus-visible:outline-2">
+                <label key={s} className="cursor-pointer rounded-full border border-slate-300 px-4 py-2 text-sm has-checked:border-navy has-checked:bg-navy has-checked:text-white has-focus-visible:outline-2">
                   <input type="checkbox" value={s} className="sr-only" {...register("services")} />{s}
                 </label>
               ))}
