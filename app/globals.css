@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-slate-900 antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); }
+  [id] { scroll-margin-top: 80px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5; }
+  .card { @apply block rounded-2xl border border-slate-200 bg-white; }
+  .btn { @apply inline-block cursor-pointer rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 disabled:opacity-60; }
+  .btn-line { @apply inline-block cursor-pointer rounded-xl border border-violet-300 px-5 py-2.5 font-semibold text-violet-700 hover:bg-violet-50; }
+  .label { @apply flex flex-col text-sm font-semibold; }
+  .input { @apply mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base font-normal outline-violet-600; }
+  .error { @apply text-sm font-medium text-red-600; }
+  .muted { @apply text-slate-600; }
+  .gradient { @apply bg-gradient-to-r from-violet-600 to-blue-600 bg-clip-text text-transparent; }
+  .lift { @apply transition hover:-translate-y-1.5 hover:border-violet-400 hover:shadow-xl; }
+}
+
+.float { animation: float 6s ease-in-out infinite; }
+.float.slow { animation-delay: -2s; }
+.float.late { animation-delay: -4s; }
+.rise { animation: rise 0.8s ease both; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
