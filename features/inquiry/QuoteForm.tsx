@@ -43,7 +43,7 @@ export default function QuoteForm({ initial }: { initial?: string }) {
     const res = await fetch("/api/inquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...data, company_url: trap.current?.value }),
+      body: JSON.stringify({ ...data, hp_confirm: trap.current?.checked }),
     }).catch(() => null);
     const json = await res?.json().catch(() => null);
     if (res?.ok) setDone(json.id);
@@ -79,7 +79,7 @@ export default function QuoteForm({ initial }: { initial?: string }) {
     return (
       <div className="card p-10 text-center">
         <h2 className="text-3xl font-bold">Thank you!</h2>
-        <p className="muted mt-3">We received your request. {done !== "received" && <>Your reference is <strong>{done}</strong>.</>}</p>
+        <p className="muted mt-3">We received your request. Your reference is <strong>{done}</strong>.</p>
       </div>
     );
   }
@@ -98,8 +98,8 @@ export default function QuoteForm({ initial }: { initial?: string }) {
       <div className="mt-2 h-2 rounded-full bg-violet-100"><div className="h-2 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 transition-all" style={{ width: `${((step + 1) / 6) * 100}%` }} /></div>
       <h2 ref={heading} tabIndex={-1} className="mt-6 mb-5 text-2xl font-bold outline-none">{STEPS[step]}</h2>
 
-      {/* Bots ke liye jaal: insaan ko nahi dikhta */}
-      <input ref={trap} name="company_url" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px]" />
+      {/* Bots ke liye jaal. Checkbox hai, kyunki browser autofill text field bhar sakta hai. */}
+      <input ref={trap} type="checkbox" name="hp_confirm" tabIndex={-1} aria-hidden="true" className="absolute -left-[9999px]" />
 
       <div className="grid gap-4 sm:grid-cols-2">
         {step === 0 && <>

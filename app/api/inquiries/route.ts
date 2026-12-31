@@ -7,8 +7,11 @@ import { addLead } from "@/lib/store";
 export async function POST(req: Request) {
   if (limited(req, "inquiry", 8)) return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
   const body = await req.json().catch(() => null);
-  // Honeypot: ye field insaan ko dikhta nahi, sirf bots bharte hain.
-  if (body?.company_url) return NextResponse.json({ id: "received" });
+  // Honeypot: ye checkbox insaan ko dikhta nahi. Jhootha "success" nahi dikhate, warna asli lead chupchaap kho sakti hai.
+  if (body?.hp_confirm) {
+    console.warn("Inquiry blocked by spam trap");
+    return NextResponse.json({ error: "We could not send your request. Please reload the page and try again." }, { status: 400 });
+  }
   const parsed = inquirySchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "Please check the form and try again." }, { status: 400 });
   try {

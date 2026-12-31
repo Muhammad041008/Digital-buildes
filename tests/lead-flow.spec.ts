@@ -59,3 +59,8 @@ test("mobile layout has no sideways scroll", async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
 });
+
+test("spam trap never reports success", async ({ request }) => {
+  const res = await request.post("/api/inquiries", { data: { hp_confirm: true } });
+  expect(res.status()).toBe(400);
+});
