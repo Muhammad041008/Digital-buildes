@@ -15,7 +15,7 @@ export default function MobileMenu({ links }: { links: string[][] }) {
 
   return (
     <div className="lg:hidden">
-      <button className="grid size-10 cursor-pointer place-items-center rounded-xl border border-line text-lg text-navy" aria-label="Menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+      <button className="grid size-10 cursor-pointer place-items-center rounded-xl border border-white/25 text-lg text-white" aria-label="Menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
         {open ? "✕" : "☰"}
       </button>
       <nav id="mobile-menu" className={`menu ${open ? "open" : ""}`}>

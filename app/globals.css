@@ -3,10 +3,10 @@
 @theme {
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-display: "Inter Variable", system-ui, sans-serif;
-  --color-navy: #142b49;
-  --color-brand: #3978c6;
-  --color-brand-dark: #2b629f;
-  --color-soft: #eaf1f8;
+  --color-navy: #0b2545;
+  --color-brand: #1a6fd6;
+  --color-brand-dark: #1558ad;
+  --color-soft: #eef5fd;
   --color-ink: #263445;
   --color-line: #dce5ef;
 }
@@ -16,13 +16,14 @@
   body { @apply bg-white text-ink antialiased; }
   h1, h2, h3 { font-family: var(--font-display); color: var(--color-navy); letter-spacing: -0.02em; }
   [id] { scroll-margin-top: 80px; }
+  footer[id] { scroll-margin-top: 0; }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5; }
   .card { @apply block rounded-xl border border-line bg-white shadow-sm shadow-navy/5; }
-  .btn { @apply inline-block cursor-pointer rounded-lg bg-brand px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60; }
-  .btn-line { @apply inline-block cursor-pointer rounded-lg border border-navy/25 bg-white px-5 py-2.5 font-semibold text-navy transition-colors hover:border-navy hover:bg-soft; }
+  .btn { @apply inline-block cursor-pointer rounded-full bg-brand px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60; }
+  .btn-line { @apply inline-block cursor-pointer rounded-full border border-navy/25 bg-white px-5 py-2.5 font-semibold text-navy transition-colors hover:border-navy hover:bg-soft; }
   .label { @apply flex flex-col text-sm font-semibold; }
   .input { @apply mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base font-normal outline-brand; }
   .error { @apply text-sm font-medium text-red-600; }
@@ -38,9 +39,9 @@
 }
 
 /* ---------- Micro-interactions ---------- */
-.whatsapp { position: fixed; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 30; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #1f7a4d; color: #fff; box-shadow: 0 4px 14px #142b4933; transition: background .2s; }
-.whatsapp:hover { background: #18613d; }
-.pill { position: absolute; inset-block: 0; left: 0; border-radius: 999px; background: var(--color-soft); transition: translate .35s ease, width .35s ease, opacity .2s; }
+.whatsapp { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 30; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #1fbf5b; color: #fff; box-shadow: 0 4px 14px #142b4933; transition: background .2s; }
+.whatsapp:hover { background: #17a34a; }
+.pill { position: absolute; inset-block: 0; left: 0; border-radius: 999px; background: #ffffff1f; transition: translate .35s ease, width .35s ease, opacity .2s; }
 .menu { position: absolute; right: 1.25rem; top: calc(100% + 4px); display: flex; flex-direction: column; min-width: 12rem; padding: .5rem; background: #fff; border: 1px solid var(--color-line); border-radius: .75rem; box-shadow: 0 12px 28px #142b491f; transform-origin: top right; scale: .95; opacity: 0; visibility: hidden; transition: scale .22s ease, opacity .15s, visibility .22s; }
 .menu.open { scale: 1; opacity: 1; visibility: visible; }
 .magnetic { display: inline-block; padding: 6px; margin: -6px; }
@@ -63,3 +64,11 @@
 @keyframes shimmer { to { background-position: -150% 0; } }
 @keyframes appear { from { opacity: 0; } }
 @media (max-width: 640px) { .whatsapp { width: 52px; height: 52px; } }
+
+/* ---------- Homepage ---------- */
+.drop { position: absolute; left: 0; top: 100%; z-index: 10; display: flex; flex-direction: column; min-width: 16rem; padding: .5rem; background: #fff; color: var(--color-navy); border: 1px solid var(--color-line); border-radius: .75rem; box-shadow: 0 16px 32px #0b254526; transform-origin: top left; scale: .95; opacity: 0; visibility: hidden; transition: scale .2s ease, opacity .15s, visibility .2s; }
+.has-drop:hover > .drop, .has-drop:focus-within > .drop { scale: 1; opacity: 1; visibility: visible; }
+.hero { background: radial-gradient(60% 90% at 100% 0, #d3e7fd, transparent 70%), radial-gradient(30% 60% at 0 40%, #dcecfd, transparent 70%), #f8fbff; }
+.hero-art { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 6%, #000 92%, transparent); mask-composite: intersect; }
+.tooltip { position: absolute; right: 0; bottom: calc(100% + 10px); white-space: nowrap; border-radius: .6rem; background: var(--color-navy); color: #fff; padding: .5rem .8rem; font-size: .75rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.whatsapp:hover .tooltip, .whatsapp:focus-visible .tooltip { opacity: 1; }

@@ -7,7 +7,7 @@ const heading = "mb-3 font-semibold text-white";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy pt-14 pb-24 text-sm text-[#c7d5e8]">
+    <footer id="contact" className="bg-navy pt-14 pb-24 text-sm text-[#c7d5e8]">
       <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo light />

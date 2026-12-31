@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { HeroArt, Icon } from "@/features/site/Art";
+import { Icon } from "@/features/site/Art";
 import { faqs, plans, services, steps, work } from "@/features/site/data";
 import Footer from "@/features/site/Footer";
 import Magnetic from "@/features/motion/Magnetic";
@@ -7,10 +8,11 @@ import Tilt from "@/features/motion/Tilt";
 import Header from "@/features/site/Header";
 import WhatsApp from "@/features/site/WhatsApp";
 
-const Title = ({ kicker, children }: { kicker: string; children: string }) => (
+const Title = ({ kicker, children, sub }: { kicker: string; children: string; sub?: string }) => (
   <div className="mb-10 text-center">
-    <p className="mb-2 text-sm font-semibold tracking-widest text-brand-dark uppercase">{kicker}</p>
+    <p className="mb-2 flex items-center justify-center gap-3 font-semibold text-brand before:h-px before:w-10 before:bg-brand/50 after:h-px after:w-10 after:bg-brand/50">{kicker}</p>
     <h2 className="text-3xl font-bold sm:text-4xl">{children}</h2>
+    {sub && <p className="muted mt-2">{sub}</p>}
   </div>
 );
 
@@ -19,46 +21,54 @@ export default function Home() {
     <>
       <Header />
       <main>
-        <section className="overflow-hidden border-b border-line bg-soft">
-          <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-20">
+        <section className="hero overflow-hidden">
+          <div className="wrap grid items-center gap-8 py-12 lg:grid-cols-[1fr_1.15fr] lg:py-16">
             <div className="rise">
-              <p className="mb-4 inline-block rounded-md border border-line bg-white px-3 py-1 text-sm font-semibold text-brand-dark">Technology · Digital Growth · Automation</p>
-              <h1 className="text-5xl font-bold sm:text-6xl">Build. Scale. <span className="text-brand">Grow.</span></h1>
-              <p className="muted mt-5 max-w-lg text-lg">We help businesses build digital products, attract customers and reduce manual work.</p>
+              <p className="mb-5 inline-block rounded-full bg-[#dcebfd] px-4 py-1.5 text-sm font-semibold text-brand-dark">🚀 Digital Growth &amp; Technology Agency</p>
+              <h1 className="text-4xl font-extrabold sm:text-5xl xl:text-[3.4rem] xl:leading-[1.1]">We Build Digital Experiences That <span className="text-brand">Grow Businesses.</span></h1>
+              <p className="muted mt-5 max-w-lg text-lg">From websites to applications, we help businesses grow with practical technology and digital solutions.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Magnetic><Link href="/quote" className="btn">Get a Free Quote →</Link></Magnetic>
-                <Link href="#services" className="btn-line">See services</Link>
+                <Magnetic><Link href="/quote" className="btn">Let&apos;s Build Your Project →</Link></Magnetic>
+                <Link href="#work" className="btn-line">▶ Explore Our Work</Link>
               </div>
             </div>
-            <HeroArt />
+            <Image src="/hero.webp" width={724} height={368} priority unoptimized className="hero-art h-auto w-full" alt="Laptop showing business growth, with development, app, marketing and automation services" />
           </div>
         </section>
 
-        <section id="services" className="wrap py-20">
-          <Title kicker="What we do">Services in simple words</Title>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <Link key={s.title} href={`/quote?service=${encodeURIComponent(s.pick)}`} data-tilt className="card lift group p-7">
-                <span className="grid size-12 place-items-center rounded-xl bg-soft text-navy"><Icon name={s.icon} /></span>
-                <h3 className="mt-5 text-xl font-bold">{s.title}</h3>
-                <p className="muted mt-2">{s.plain}</p>
-                <p className="mt-4 text-sm font-semibold text-brand-dark group-hover:underline">Ask for a quote →</p>
-              </Link>
-            ))}
+        <section id="services" className="py-16">
+          <div className="mx-auto max-w-[88rem] px-5">
+            <Title kicker="Our Services" sub="Everything you need to grow your business in the digital world.">Comprehensive Digital Solutions</Title>
+            <div className="flex flex-wrap justify-center gap-4">
+              {services.map((s) => (
+                <Link key={s.title} href={`/quote?service=${encodeURIComponent(s.pick)}`} data-tilt className="card lift flex w-[calc(50%-.5rem)] flex-col items-center p-4 text-center sm:w-52 xl:w-[calc((100%-6rem)/7)]">
+                  <span className="grid size-14 place-items-center rounded-2xl bg-soft text-brand"><Icon name={s.icon} /></span>
+                  <h3 className="mt-3 font-bold leading-snug">{s.title}</h3>
+                  <p className="muted mt-2 flex-1 text-sm">{s.plain}</p>
+                  <p className="mt-4 text-sm font-semibold text-brand">Learn More →</p>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section id="work" className="bg-soft py-20">
-          <div className="wrap">
-            <Title kicker="Our work">Projects we have built</Title>
+        <section id="work" className="bg-soft py-16">
+          <div className="mx-auto max-w-[88rem] px-5">
+            <Title kicker="Our Portfolio" sub="A few of the projects we have worked on.">Our Recent Projects</Title>
             <div className="grid gap-5 lg:grid-cols-3">
               {work.map((w) => (
-                <article key={w.name} data-tilt className="card lift p-7">
-                  <p className="text-sm font-semibold text-brand-dark">{w.tag}{w.status && ` · ${w.status}`}</p>
-                  <h3 className="mt-1 mb-4 text-2xl font-bold">{w.name}</h3>
-                  {([["Problem", w.problem], ["Solution", w.solution], ["Technology", w.tech]] as const).map(([k, v]) => (
-                    <div key={k} className="mb-3 text-sm"><strong>{k}</strong><p className="muted">{v}</p></div>
-                  ))}
+                <article key={w.name} data-tilt className="card lift flex flex-col gap-4 p-3 sm:flex-row">
+                  <div className="relative h-44 shrink-0 overflow-hidden rounded-lg bg-navy sm:h-auto sm:min-h-44 sm:w-[46%]">
+                    {w.image
+                      ? <Image src={w.image} alt={`${w.name} screenshot`} fill unoptimized className="object-contain" />
+                      : <div aria-hidden="true" className="grid h-full place-content-center p-3 text-center text-white"><span className="text-lg font-bold">{w.name}</span><span className="text-xs text-[#9cc8ff]">{w.tag}</span></div>}
+                  </div>
+                  <div className="flex flex-1 flex-col items-start py-1">
+                    <h3 className="text-lg font-bold">{w.name} {w.status && <span className="ml-1 rounded-full bg-soft px-2 py-0.5 align-middle text-xs font-semibold text-brand-dark">{w.status}</span>}</h3>
+                    <p className="muted mt-1 text-sm">{w.summary}</p>
+                    <p className="mt-2 mb-3 flex-1 text-sm"><strong className="block">Technologies:</strong>{w.tech}</p>
+                    <Link href={w.url ?? "/quote"} target={w.url ? "_blank" : undefined} className="rounded-full bg-navy px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-dark">{w.url ? "View Project →" : "Build something similar →"}</Link>
+                  </div>
                 </article>
               ))}
             </div>

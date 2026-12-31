@@ -1,14 +1,12 @@
-// Original logo: upar chadhte teen blocks = "Build" + "Grow".
+// Logo: "D" mark, neeche ki patti = "build" hote hue.
 export default function Logo({ light = false }: { light?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 whitespace-nowrap text-base font-bold sm:gap-2.5 sm:text-xl ${light ? "text-white" : "text-navy"}`} style={{ fontFamily: "var(--font-display)" }}>
+    <span className={`inline-flex items-center gap-2 whitespace-nowrap text-base font-bold tracking-tight sm:text-2xl ${light ? "text-white" : "text-navy"}`}>
       <svg className="size-8 sm:size-9" viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="11" fill="#142b49" stroke={light ? "#6ea3e0" : "none"} />
-        <rect x="8" y="23" width="7" height="9" rx="2" fill="#fff" />
-        <rect x="16.5" y="16" width="7" height="16" rx="2" fill="#fff" />
-        <rect x="25" y="8" width="7" height="24" rx="2" fill="#6ea3e0" />
+        <path d="M7 4h13c10 0 17 6.500 17 16s-7 16-17 16H7v-9h13c4.500 0 7.500-2.700 7.500-7s-3-7-7.500-7H7z" fill={light ? "#fff" : "#0b2545"} />
+        <path d="M3 18h13v4H3z M3 24h13v4H3z" fill="#3d9bff" />
       </svg>
-      <span>Digital <span className={light ? "text-[#9cc2ee]" : "text-brand"}>Buildes</span></span>
+      <span>Digital<span className={light ? "text-[#4aa3ff]" : "text-brand"}>Buildes</span></span>
     </span>
   );
 }
