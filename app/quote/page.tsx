@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import QuoteForm from "@/features/inquiry/QuoteForm";
 import Footer from "@/features/site/Footer";
 import Header from "@/features/site/Header";
+import WhatsApp from "@/features/site/WhatsApp";
 
 export const metadata: Metadata = { title: "Get a Free Quote | Digital Buildes" };
 
@@ -18,6 +19,7 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
         </div>
       </main>
       <Footer />
+      <WhatsApp />
     </>
   );
 }

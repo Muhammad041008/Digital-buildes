@@ -2,6 +2,8 @@ import Link from "next/link";
 import { HeroArt, Icon } from "@/features/site/Art";
 import { faqs, plans, services, steps, work } from "@/features/site/data";
 import Footer from "@/features/site/Footer";
+import Magnetic from "@/features/motion/Magnetic";
+import Tilt from "@/features/motion/Tilt";
 import Header from "@/features/site/Header";
 import WhatsApp from "@/features/site/WhatsApp";
 
@@ -24,7 +26,7 @@ export default function Home() {
               <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">Build. Scale. <span className="gradient">Grow.</span></h1>
               <p className="muted mt-5 max-w-lg text-lg">We help businesses build digital products, attract customers and reduce manual work.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/quote" className="btn">Get a Free Quote →</Link>
+                <Magnetic><Link href="/quote" className="btn">Get a Free Quote →</Link></Magnetic>
                 <Link href="#services" className="btn-line">See services</Link>
               </div>
             </div>
@@ -36,7 +38,7 @@ export default function Home() {
           <Title kicker="What we do">Services in simple words</Title>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
-              <Link key={s.title} href={`/quote?service=${encodeURIComponent(s.pick)}`} className="card lift group p-7">
+              <Link key={s.title} href={`/quote?service=${encodeURIComponent(s.pick)}`} data-tilt className="card lift group p-7">
                 <span className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 text-white"><Icon name={s.icon} /></span>
                 <h3 className="mt-5 text-xl font-bold">{s.title}</h3>
                 <p className="muted mt-2">{s.plain}</p>
@@ -51,7 +53,7 @@ export default function Home() {
             <Title kicker="Our work">Projects we have built</Title>
             <div className="grid gap-5 lg:grid-cols-3">
               {work.map((w) => (
-                <article key={w.name} className="card p-7">
+                <article key={w.name} data-tilt className="card lift p-7">
                   <p className="text-sm font-semibold text-blue-600">{w.tag}{w.status && ` · ${w.status}`}</p>
                   <h3 className="mt-1 mb-4 text-2xl font-bold">{w.name}</h3>
                   {([["Problem", w.problem], ["Solution", w.solution], ["Technology", w.tech]] as const).map(([k, v]) => (
@@ -86,7 +88,7 @@ export default function Home() {
             <Title kicker="Ways to work with us">Choose what fits your business</Title>
             <div className="grid gap-5 lg:grid-cols-3">
               {plans.map((p) => (
-                <article key={p.name} className="card flex flex-col p-7">
+                <article key={p.name} data-tilt className="card lift flex flex-col p-7">
                   <h3 className="text-2xl font-bold">{p.name}</h3>
                   <p className="muted mt-1">{p.for}</p>
                   <ul className="my-5 flex-1 space-y-2">{p.items.map((i) => <li key={i}><span className="mr-2 text-violet-600">✓</span>{i}</li>)}</ul>
@@ -112,11 +114,12 @@ export default function Home() {
           <div className="rounded-3xl bg-gradient-to-r from-violet-700 to-blue-600 px-6 py-14 text-center text-white">
             <h2 className="text-3xl font-bold sm:text-4xl">Have a project in mind?</h2>
             <p className="mt-3 text-violet-100">Tell us about your business. We will take it from there.</p>
-            <Link href="/quote" className="mt-7 inline-block rounded-xl bg-white px-7 py-3 font-semibold text-violet-700">Get a Free Quote</Link>
+            <div className="mt-7"><Magnetic><Link href="/quote" className="inline-block rounded-xl bg-white px-7 py-3 font-semibold text-violet-700">Get a Free Quote</Link></Magnetic></div>
           </div>
         </section>
       </main>
       <Footer />
+      <Tilt />
       <WhatsApp />
     </>
   );

@@ -1,5 +1,6 @@
 import Footer from "@/features/site/Footer";
 import Header from "@/features/site/Header";
+import WhatsApp from "@/features/site/WhatsApp";
 
 export const metadata = { title: "Privacy | Digital Buildes" };
 
@@ -16,6 +17,7 @@ export default function Privacy() {
         <p>To see, correct or delete your details, contact us using the email on this website.</p>
       </main>
       <Footer />
+      <WhatsApp />
     </>
   );
 }

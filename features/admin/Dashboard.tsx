@@ -42,7 +42,7 @@ export default function Dashboard({ initial }: { initial: Lead[] }) {
   );
 
   return (
-    <main className="wrap py-8">
+    <main className="wrap appear py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-bold">Leads</h1>
         <div className="flex gap-2">

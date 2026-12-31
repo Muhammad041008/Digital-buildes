@@ -17,12 +17,14 @@ const FIELDS: FieldPath<Inquiry>[][] = [
 export default function QuoteForm({ initial }: { initial?: string }) {
   const [step, setStep] = useState(0);
   const [done, setDone] = useState("");
+  const [sending, setSending] = useState<"" | "busy" | "ok">("");
+  const [sameNumber, setSameNumber] = useState(true);
   const [error, setError] = useState("");
   const trap = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
-  const { register, trigger, handleSubmit, getValues, watch, formState: { errors, isSubmitting } } = useForm<Inquiry>({
+  const { register, setValue, trigger, handleSubmit, getValues, watch, formState: { errors, isSubmitting } } = useForm<Inquiry>({
     resolver: zodResolver(inquirySchema),
     defaultValues: {
       name: "", email: "", phone: "", whatsapp: "", business: "", industry: "", city: "", state: "", country: "India", website: "",
@@ -40,14 +42,21 @@ export default function QuoteForm({ initial }: { initial?: string }) {
 
   const submit = handleSubmit(async (data) => {
     setError("");
+    setSending("busy");
     const res = await fetch("/api/inquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...data, hp_confirm: trap.current?.checked }),
     }).catch(() => null);
     const json = await res?.json().catch(() => null);
-    if (res?.ok) setDone(json.id);
-    else setError(json?.error ?? "Network problem. Please try again.");
+    if (res?.ok) {
+      setSending("ok");
+      // Tick thodi der dikhe, phir thank you screen
+      setTimeout(() => setDone(json.id), 700);
+      return;
+    }
+    setSending("");
+    setError(json?.error ?? "Network problem. Please try again.");
   });
 
   const input = (name: FieldPath<Inquiry>, label: string, props: Record<string, unknown> = {}) => (
@@ -77,7 +86,7 @@ export default function QuoteForm({ initial }: { initial?: string }) {
 
   if (done) {
     return (
-      <div className="card p-10 text-center">
+      <div className="card appear p-10 text-center">
         <h2 className="text-3xl font-bold">Thank you!</h2>
         <p className="muted mt-3">We received your request. Your reference is <strong>{done}</strong>.</p>
       </div>
@@ -106,7 +115,14 @@ export default function QuoteForm({ initial }: { initial?: string }) {
           {input("name", "Full name", { autoComplete: "name" })}
           {input("email", "Email", { type: "email", autoComplete: "email" })}
           {input("phone", "Phone", { type: "tel", autoComplete: "tel" })}
-          {input("whatsapp", "WhatsApp (if different)", { type: "tel" })}
+          <label className="flex cursor-pointer items-center gap-3 text-sm font-semibold sm:col-span-2">
+            <input
+              type="checkbox" role="switch" className="switch" checked={sameNumber}
+              onChange={(e) => { setSameNumber(e.target.checked); if (e.target.checked) setValue("whatsapp", ""); }}
+            />
+            My WhatsApp number is the same as my phone
+          </label>
+          {!sameNumber && input("whatsapp", "WhatsApp number", { type: "tel" })}
         </>}
         {step === 1 && <>
           {input("business", "Business name", { autoComplete: "organization" })}
@@ -163,7 +179,11 @@ export default function QuoteForm({ initial }: { initial?: string }) {
         {/* key zaroori hai: warna "Next" wala button hi "Submit" ban kar form bhej deta hai */}
         {step < 5
           ? <button key="next" type="button" className="btn" onClick={next}>Next</button>
-          : <button key="send" type="submit" className="btn" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Submit request"}</button>}
+          : (
+            <button key="send" type="submit" className={`btn send ${sending}`} disabled={isSubmitting || sending !== ""} aria-live="polite">
+              <span>{sending === "ok" ? "✓ Sent" : sending ? "Sending…" : "Submit request"}</span>
+            </button>
+          )}
       </div>
     </form>
   );

@@ -64,3 +64,16 @@ test("spam trap never reports success", async ({ request }) => {
   const res = await request.post("/api/inquiries", { data: { hp_confirm: true } });
   expect(res.status()).toBe(400);
 });
+
+test("WhatsApp button, mobile menu and number toggle work", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Chat on WhatsApp" })).toHaveAttribute("href", /wa\.me\/919517269424/);
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.locator("#mobile-menu").getByRole("link", { name: "Services" }).click();
+  await expect(page).toHaveURL(/#services$/);
+  await page.goto("/quote");
+  await expect(page.getByLabel("WhatsApp number", { exact: true })).toBeHidden();
+  await page.getByRole("switch").uncheck();
+  await expect(page.getByLabel("WhatsApp number", { exact: true })).toBeVisible();
+});
