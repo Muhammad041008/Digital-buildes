@@ -18,7 +18,7 @@ export async function notify(lead: Lead) {
     NOTIFY_EMAIL
       ? send(NOTIFY_EMAIL, `New lead ${lead.id}: ${lead.business}`, `${lead.name} | ${lead.phone} | ${lead.email}\n${lead.city}, ${lead.state}, ${lead.country}\nServices: ${lead.services.join(", ")}\nBudget: ${lead.budget}\nTimeline: ${lead.timeline}\n\n${lead.description}`)
       : Promise.resolve(),
-    send(lead.email, "We received your project request", `Hi ${lead.name},\n\nThank you for contacting Digital Buildes. Your reference is ${lead.id}. We will get in touch to discuss your project.\n\nDigital Buildes`),
+    send(lead.email, "We received your project request", `Hi ${lead.name},\n\nThank you for contacting DigitalBuildes. Your reference is ${lead.id}. We will get in touch to discuss your project.\n\nDigitalBuildes`),
   ]);
   results.forEach((r) => r.status === "rejected" && console.error(r.reason));
 }

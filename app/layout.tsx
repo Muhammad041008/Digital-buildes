@@ -5,8 +5,8 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Digital Buildes | Websites, Apps & Digital Growth",
-  description: "Digital Buildes builds websites, apps and online stores, and helps businesses grow with marketing and automation.",
+  title: "DigitalBuildes | Websites, Apps & Digital Growth",
+  description: "DigitalBuildes builds websites, apps and online stores, and helps businesses grow with marketing and automation.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

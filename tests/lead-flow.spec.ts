@@ -85,3 +85,31 @@ test("footer shows founder, office and LinkedIn", async ({ page }) => {
   await expect(footer).toContainText("Gurugram");
   await expect(footer.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute("href", /muhammad-imran-681b06321/);
 });
+
+test("every link on the public pages works", async ({ page, request }) => {
+  const hrefs = new Set<string>();
+  for (const path of ["/", "/quote", "/privacy"]) {
+    await page.goto(path);
+    for (const href of await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) hrefs.add(href);
+  }
+  for (const href of hrefs) {
+    if (href.startsWith("https://wa.me/")) expect(href).toContain("https://wa.me/919517269424");
+    if (!href.startsWith("/")) continue;
+    const [path, hash] = href.split("#");
+    expect((await request.get(path)).status(), href).toBe(200);
+    if (hash) {
+      await page.goto(href);
+      await expect(page.locator(`#${hash}`), href).toHaveCount(1);
+    }
+  }
+});
+
+test("project details open and close", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["Groveno Fresh", "BOCTAT", "Roma Builders"]) {
+    await page.getByRole("button", { name: new RegExp(`View Project.*${name}`) }).click();
+    await expect(page.getByRole("dialog", { name })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+});

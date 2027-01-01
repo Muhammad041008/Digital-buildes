@@ -167,7 +167,7 @@ export default function QuoteForm({ initial }: { initial?: string }) {
           </dl>
           <label className="flex gap-3 text-sm sm:col-span-2">
             <input type="checkbox" className="mt-1" {...register("consent")} />
-            <span>I agree that Digital Buildes may store these details and contact me about my request. <a href="/privacy" target="_blank" className="underline">Privacy</a></span>
+            <span>I agree that DigitalBuildes may store these details and contact me about my request. <a href="/privacy" target="_blank" className="underline">Privacy</a></span>
           </label>
           {errors.consent && <p className="error sm:col-span-2">{errors.consent.message}</p>}
         </>}

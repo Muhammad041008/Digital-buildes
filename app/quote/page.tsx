@@ -4,7 +4,7 @@ import Footer from "@/features/site/Footer";
 import Header from "@/features/site/Header";
 import WhatsApp from "@/features/site/WhatsApp";
 
-export const metadata: Metadata = { title: "Get a Free Quote | Digital Buildes" };
+export const metadata: Metadata = { title: "Get a Free Quote | DigitalBuildes" };
 
 export default async function QuotePage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const { service } = await searchParams;

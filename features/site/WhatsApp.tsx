@@ -3,7 +3,7 @@ import { contact } from "./config";
 export default function WhatsApp() {
   return (
     <a
-      href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hi Digital Buildes, I want to discuss a project.")}`}
+      href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hi DigitalBuildes, I want to discuss a project.")}`}
       target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
       className="whatsapp"
     >
