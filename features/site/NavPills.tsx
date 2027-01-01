@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-// Ek hi underline hover ya current section ke neeche slide karti hai.
+// Tab pill glide: ek hi pill hover ya current section ke peeche slide karti hai.
 export default function NavPills({ links, menus }: { links: string[][]; menus: Record<string, string[][]> }) {
   const nav = useRef<HTMLElement>(null);
   const [hover, setHover] = useState("");
@@ -33,7 +33,7 @@ export default function NavPills({ links, menus }: { links: string[][]; menus: R
 
   return (
     <nav ref={nav} className="relative hidden text-sm font-medium text-white lg:flex" onMouseLeave={() => setHover("")}>
-      <span aria-hidden="true" className="underline-bar" style={{ translate: `${pill.left}px 0`, width: pill.width, opacity: target ? 1 : 0 }} />
+      <span aria-hidden="true" className="pill" style={{ translate: `${pill.left}px 0`, width: pill.width, opacity: target ? 1 : 0 }} />
       {links.map(([label, href]) => (
         <div key={href} data-href={href} className="has-drop relative" onMouseEnter={() => setHover(href)}>
           <Link href={href} aria-current={current === href ? "location" : undefined} className="block px-3.5 py-1.5" onFocus={() => setHover(href)} onBlur={() => setHover("")}>

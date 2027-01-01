@@ -69,6 +69,7 @@ test("WhatsApp button, mobile menu and number toggle work", async ({ page }) => 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Chat on WhatsApp" })).toHaveAttribute("href", /wa\.me\/919517269424/);
+  expect((await page.getByRole("link", { name: "Chat on WhatsApp" }).boundingBox())!.x).toBeLessThan(60);
   await page.getByRole("button", { name: "Menu" }).click();
   await page.locator("#mobile-menu").getByRole("link", { name: "Services" }).click();
   await expect(page).toHaveURL(/#services$/);

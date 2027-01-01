@@ -4,7 +4,9 @@ import Link from "next/link";
 import { Icon } from "@/features/site/Art";
 import { faqs, plans, principles, services, steps, work } from "@/features/site/data";
 import Footer from "@/features/site/Footer";
+import Magnetic from "@/features/motion/Magnetic";
 import Reveal from "@/features/motion/Reveal";
+import Tilt from "@/features/motion/Tilt";
 import Header from "@/features/site/Header";
 import ProjectDialog from "@/features/site/ProjectDialog";
 import WhatsApp from "@/features/site/WhatsApp";
@@ -32,7 +34,7 @@ export default function Home() {
               <h1 className="text-4xl font-extrabold sm:text-5xl xl:text-[3.4rem] xl:leading-[1.1]">We Build Digital Experiences That <span className="text-brand">Grow Businesses.</span></h1>
               <p className="muted mt-5 max-w-lg text-lg">From websites to applications, we help businesses grow with practical technology and digital solutions.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/quote" className="btn">Let&apos;s Build Your Project <Arrow /></Link>
+                <Magnetic><Link href="/quote" className="btn">Let&apos;s Build Your Project <Arrow /></Link></Magnetic>
                 <Link href="#work" className="btn-line">Explore Our Work <Arrow /></Link>
               </div>
             </div>
@@ -45,7 +47,7 @@ export default function Home() {
             <Title kicker="Our Services" sub="Everything you need to grow your business in the digital world.">Comprehensive Digital Solutions</Title>
             <div className="flex flex-wrap justify-center gap-4">
               {services.map((s, i) => (
-                <Link key={s.title} href={`/quote?service=${encodeURIComponent(s.pick)}`} data-reveal style={delay(i)} className="card lift flex w-[calc(50%-.5rem)] flex-col items-center p-4 text-center sm:w-52 xl:w-[calc((100%-6rem)/7)]">
+                <Link key={s.title} href={`/quote?service=${encodeURIComponent(s.pick)}`} data-tilt data-reveal style={delay(i)} className="card lift flex w-[calc(50%-.5rem)] flex-col items-center p-4 text-center sm:w-52 xl:w-[calc((100%-6rem)/7)]">
                   <span className="grid size-14 place-items-center rounded-2xl bg-soft text-brand"><Icon name={s.icon} /></span>
                   <h3 className="mt-3 font-bold leading-snug">{s.title}</h3>
                   <p className="muted mt-2 flex-1 text-sm">{s.plain}</p>
@@ -61,7 +63,7 @@ export default function Home() {
             <Title kicker="Our Portfolio" sub="A few of the projects we have worked on.">Our Recent Projects</Title>
             <div className="grid gap-5 lg:grid-cols-3">
               {work.map((w, i) => (
-                <article key={w.name} data-reveal style={delay(i)} className="card lift group flex flex-col overflow-hidden">
+                <article key={w.name} data-reveal data-tilt style={delay(i)} className="card lift group flex flex-col overflow-hidden">
                   <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-navy">
                     {w.image
                       ? <Image src={w.image} alt={`${w.name} website screenshot`} fill unoptimized className="object-cover object-top transition-transform duration-300 group-hover:scale-105" />
@@ -120,7 +122,7 @@ export default function Home() {
             <Title kicker="Ways to work with us">Choose what fits your business</Title>
             <div className="grid items-stretch gap-6 lg:grid-cols-3">
               {plans.map((p, i) => (
-                <article key={p.name} data-reveal style={delay(i)} className={`card lift relative flex flex-col p-8 ${p.featured ? "border-2 border-brand! shadow-lg" : ""}`}>
+                <article key={p.name} data-reveal data-tilt style={delay(i)} className={`card lift relative flex flex-col p-8 ${p.featured ? "border-2 border-brand! shadow-lg" : ""}`}>
                   {p.featured && <p className="absolute -top-3 left-8 rounded-full bg-navy px-3 py-1 text-xs font-semibold text-white">Suggested for growth</p>}
                   <h3 className="text-2xl font-bold">{p.name}</h3>
                   <p className="muted mt-1">{p.for}</p>
@@ -149,12 +151,13 @@ export default function Home() {
           <div data-reveal className="rounded-2xl bg-navy px-6 py-14 text-center text-white">
             <h2 className="text-3xl font-bold text-white sm:text-4xl">Have a project in mind?</h2>
             <p className="mt-3 text-soft">Tell us about your business. We will take it from there.</p>
-            <div className="mt-7"><Link href="/quote" className="inline-block rounded-lg bg-white px-7 py-3 font-semibold text-navy transition-colors hover:bg-soft">Get a Free Quote <Arrow /></Link></div>
+            <div className="mt-7"><Magnetic><Link href="/quote" className="inline-block rounded-lg bg-white px-7 py-3 font-semibold text-navy transition-colors hover:bg-soft">Get a Free Quote <Arrow /></Link></Magnetic></div>
           </div>
         </section>
       </main>
       <Footer />
       <Reveal />
+      <Tilt />
       <WhatsApp />
     </>
   );
